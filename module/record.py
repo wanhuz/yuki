@@ -33,7 +33,16 @@ class Record:
     
     def store(self, filename):
         logging.info('Storing ' + filename + ' into database')
-        self.db_table.insert({"name" : filename, "status" : "Processing", "message" : "", "timestamp" : datetime.datetime.now().timestamp(), "average_speed" : 0}, pk="id")
+
+        self.db_table.insert(
+            {"name" : filename, 
+             "status" : "Processing", 
+             "message" : "", 
+             "timestamp" : datetime.datetime.now().timestamp(), 
+             "average_speed" : 0,
+             "elapsed_time" : 0,
+             "file_size" : 0
+             }, pk="id")
 
         id = self.db_table.last_pk
 
@@ -99,8 +108,15 @@ class Record:
             "timestamp": datetime.datetime.now().timestamp()
         }, pk="id")
 
-    def mark_as_finished(self, id, average_speed):
-        self.db_table.update(id, {"status" : "Success", "message" : "", "timestamp" : datetime.datetime.now().timestamp(), "average_speed" : average_speed})
+    def mark_as_finished(self, id, average_speed, elapsed_time, file_size):
+        self.db_table.update(id, {
+            "status" : "Success", 
+            "message" : "", 
+            "timestamp" : datetime.datetime.now().timestamp(), 
+            "average_speed" : average_speed, 
+            "elapsed_time" : elapsed_time, 
+            "file_size" : file_size
+            })
 
         self._log_event(id, "success")
 

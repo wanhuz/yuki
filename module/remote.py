@@ -84,7 +84,7 @@ class Remote:
         logging.info(f"Copied {path_to_file} to {path_to_dest}")
         average_speed = Util.calculate_avg_speed(elapsed, file_size)
 
-        record.mark_as_finished(file_id, average_speed)
+        record.mark_as_finished(file_id, average_speed, elapsed, file_size)
         return
 
     @staticmethod
