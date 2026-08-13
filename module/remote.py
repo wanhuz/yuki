@@ -4,7 +4,7 @@ import signal
 import subprocess
 import logging
 import time
-from util import Util
+from module.util import Util
 from dotenv import load_dotenv
 from module.record import Record
 
