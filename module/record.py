@@ -44,6 +44,8 @@ class Record:
              "file_size" : 0
              }, pk="id")
 
+        self.__DB.conn.commit()
+
         id = self.db_table.last_pk
 
         return id
