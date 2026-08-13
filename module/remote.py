@@ -104,7 +104,7 @@ class Remote:
         ]
 
         optional_args = {
-            "--multi-stream-threads": os.getenv("RCLONE_MULTI_STREAM_THREAD"),
+            "--multi-thread-streams": os.getenv("RCLONE_MULTI_STREAM_THREAD"),
             "--multi-thread-cutoff": os.getenv("RCLONE_MULTI_THREAD_CUTOFF"),
             "--bwlimit": os.getenv("RCLONE_BW_LIMIT"),
         }
