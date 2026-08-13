@@ -89,21 +89,32 @@ class Remote:
 
     @staticmethod
     def generate_rclone_copy_commands(path_to_file, path_to_dest):
-        return [
+        load_dotenv()
+
+        command = [
             "rclone",
             "copyto",
             path_to_file,
             path_to_dest,
-            "--multi-thread-streams=4",
-            "--multi-thread-cutoff=300M",
             "--retries=10",
             "--low-level-retries=20",
             "--timeout=1h",
-            "--bwlimit=11M",
             "--partial-suffix=.partial",
             "--log-file=yuki_rclone.log"
         ]
-    
+
+        optional_args = {
+            "--multi-stream-threads": os.getenv("RCLONE_MULTI_STREAM_THREAD"),
+            "--multi-thread-cutoff": os.getenv("RCLONE_MULTI_THREAD_CUTOFF"),
+            "--bwlimit": os.getenv("RCLONE_BW_LIMIT"),
+        }
+
+        for option, value in optional_args.items():
+            if value:
+                command.append(f"{option}={value}")
+
+        return command
+        
     @staticmethod
     def generate_rsync_copy_commands(path_to_file, path_to_dest):
         return [
