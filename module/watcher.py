@@ -62,7 +62,7 @@ class Watcher:
                     file_id = self.record.store(filename)
 
                     if (self.dry_run):
-                            self.record.mark_as_finished(file_id)
+                            self.record.mark_as_finished(file_id, -1)
                     self.record.close()
 
                     if (self.filename_match_allowed_exts(filename)):
