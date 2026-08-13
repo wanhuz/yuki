@@ -4,6 +4,7 @@ import signal
 import subprocess
 import logging
 import time
+from util import Util
 from dotenv import load_dotenv
 from module.record import Record
 
@@ -31,6 +32,15 @@ class Remote:
 
         logging.info(f"Command: {copy_command}")
 
+        try:
+            file_size = os.path.getsize(path_to_file)
+        except OSError as e:
+            logging.error(f"Unable to get file size: {e}")
+            file_size = 0
+
+        start_time = time.monotonic()
+
+
         p = subprocess.Popen(
             copy_command,
             stdout=subprocess.PIPE,
@@ -45,9 +55,18 @@ class Remote:
             os.killpg(p.pid, signal.SIGKILL)
 
             stdout, _ = p.communicate()  # clean up remaining output
+
+            elapsed = time.monotonic() - start_time
             
             record.set_error(file_id, "Transfer timed out")
+
+            logging.error(
+                f"Transfer timed out: {path_to_file}, "
+                f"elapsed={elapsed:.2f}s"
+            )
             return
+
+        elapsed = time.monotonic() - start_time
 
         return_code = p.returncode
 
@@ -61,10 +80,12 @@ class Remote:
             logging.debug(f"Error command: {copy_command}")
             record.set_error(file_id, error_msg)
             return
-        else:
-            logging.info(f"Copied {path_to_file} to {path_to_dest}")
-            record.mark_as_finished(file_id)
-            return
+        
+        logging.info(f"Copied {path_to_file} to {path_to_dest}")
+        average_speed = Util.calculate_avg_speed(elapsed, file_size)
+
+        record.mark_as_finished(file_id, average_speed)
+        return
 
     @staticmethod
     def generate_rclone_copy_commands(path_to_file, path_to_dest):
