@@ -44,9 +44,10 @@ class Util:
         return sanitized_filename
 
     @staticmethod
+    # in MBps
     def calculate_avg_speed(elapsed : float, file_size : float) -> float:
         average_speed = file_size / elapsed
 
-        average_speed_mbps = average_speed / (1024 * 1024)
+        average_speed_MBps = average_speed / 1_000_000
 
-        return average_speed_mbps
+        return average_speed_MBps
